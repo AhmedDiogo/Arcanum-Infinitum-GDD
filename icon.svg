@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="128" height="128" xmlns="http://www.w3.org/2000/svg">
+  <rect width="128" height="128" fill="#0D0A0A"/>
+  <circle cx="64" cy="64" r="40" fill="none" stroke="#C8982A" stroke-width="3"/>
+  <circle cx="64" cy="64" r="20" fill="#C8982A"/>
+  <text x="64" y="100" text-anchor="middle" fill="#F0C060" font-size="14" font-family="serif">ARCANUM</text>
+</svg>
