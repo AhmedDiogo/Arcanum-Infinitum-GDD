@@ -1,0 +1,29 @@
+```
+# Godot-specific ignores
+*.import
+*.uid
+.export_presets
+.scons_cache/
+.cache/
+*.scn
+*.tres
+*.res
+
+# Dependencies
+modules/
+addons/
+
+# Build artifacts
+bin/
+export_presets.cfg.bak
+
+# Editor
+.vscode/
+.idea/
+*.tmp
+*.log
+
+# System
+.DS_Store
+Thumbs.db
+```
