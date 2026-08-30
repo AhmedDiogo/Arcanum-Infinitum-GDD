@@ -99,9 +99,36 @@ func initialize() -> void:
 	
 	print("[LocalizationManager] Initializing localization system...")
 	load_fallback_translations()
-	load_language(current_language)
+	
+	# Try to load system locale or default to English
+	var system_locale = OS.get_locale_language()
+	var detected_language = _detect_language_from_locale(system_locale)
+	
+	if detected_language != Language.ENGLISH:
+		print("[LocalizationManager] Detected system locale: %s, attempting to load..." % system_locale)
+	
+	load_language(detected_language)
 	is_initialized = true
 	print("[LocalizationManager] Localization system ready. Current language: %s" % LANGUAGE_NAMES[current_language])
+
+func _detect_language_from_locale(locale: String) -> Language:
+	"""Detect language from system locale string"""
+	locale = locale.to_lower()
+	
+	if locale in ["pt", "pt_br", "pt_pt"]:
+		return Language.PORTUGUESE
+	elif locale in ["zh", "zh_cn", "zh_tw", "zh_hk"]:
+		return Language.MANDARIN
+	elif locale in ["es", "es_es", "es_mx", "es_ar"]:
+		return Language.SPANISH
+	elif locale in ["fr", "fr_fr", "fr_ca"]:
+		return Language.FRENCH
+	elif locale in ["de", "de_de", "de_at", "de_ch"]:
+		return Language.GERMAN
+	elif locale in ["ja", "ja_jp"]:
+		return Language.JAPANESE
+	else:
+		return Language.ENGLISH
 
 func load_fallback_translations() -> void:
 	# Load English as fallback (always available)
@@ -112,15 +139,27 @@ func load_language(language: Language) -> bool:
 	var lang_code = SUPPORTED_LANGUAGES.get(language, "en")
 	var translation_path = "res://resources/translations/%s.translation" % lang_code
 	
+	# Clear current translations and load fallback first
+	translations.clear()
+	
 	if ResourceLoader.exists(translation_path):
 		var translation_resource = load(translation_path)
-		if translation_resource:
-			translations = translation_resource.get_translations()
-			current_language = language
-			language_changed.emit(LANGUAGE_NAMES[language], LANGUAGE_NAMES.get(get_previous_language(), "English"))
-			translation_loaded.emit(lang_code)
-			print("[LocalizationManager] Loaded language: %s (%s)" % [LANGUAGE_NAMES[language], lang_code])
-			return true
+		if translation_resource and translation_resource is TranslationResource:
+			var loaded_translations = translation_resource.get_translations()
+			if not loaded_translations.is_empty():
+				translations.merge(loaded_translations, true)
+		
+		current_language = language
+		
+		# Merge with fallback for any missing keys
+		for key in fallback_translations:
+			if not translations.has(key):
+				translations[key] = fallback_translations[key]
+		
+		language_changed.emit(LANGUAGE_NAMES[language], LANGUAGE_NAMES.get(get_previous_language(), "English"))
+		translation_loaded.emit(lang_code)
+		print("[LocalizationManager] Loaded language: %s (%s) - %d keys" % [LANGUAGE_NAMES[language], lang_code, translations.size()])
+		return true
 	else:
 		print("[LocalizationManager] Translation file not found: %s. Using fallback." % translation_path)
 		translations = fallback_translations.duplicate(true)
@@ -137,16 +176,28 @@ func get_previous_language() -> Language:
 func t(key: String, params: Dictionary = {}) -> String:
 	var text = translations.get(key, fallback_translations.get(key, key))
 	
-	# Replace parameters
+	# If key not found in either, return the key itself wrapped in brackets for debugging
+	if text == key and key != "":
+		push_warning("[LocalizationManager] Missing translation key: '%s' in language '%s'" % [key, LANGUAGE_NAMES.get(current_language, "Unknown")])
+	
+	# Replace parameters with improved handling
 	for param_key in params:
 		var placeholder = "{%s}" % param_key
-		text = text.replace(placeholder, str(params[param_key]))
+		var replacement = str(params[param_key])
+		text = text.replace(placeholder, replacement)
 	
-	return text
+	return text.strip_edges()
 
 func tr(key: String) -> String:
-	"""Shorthand for t() method"""
+	"""Shorthand for t() method - translates a key without parameters"""
 	return t(key)
+
+func tn(key_singular: String, key_plural: String, count: int) -> String:
+	"""Translate with pluralization support"""
+	if count == 1 or count == 0:
+		return t(key_singular, {"count": count})
+	else:
+		return t(key_plural, {"count": count})
 
 func get_language_name(language: Language) -> String:
 	return LANGUAGE_NAMES.get(language, "Unknown")

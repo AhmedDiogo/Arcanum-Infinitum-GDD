@@ -83,6 +83,10 @@ func _on_boot_enter() -> void:
 	_initialize_core_systems()
 
 func _initialize_core_systems() -> void:
+	# Localization Manager initialization (must be first for other systems)
+	if LocalizationManager:
+		LocalizationManager.initialize()
+	
 	# World Manager initialization
 	if WorldManager:
 		WorldManager.initialize()
@@ -98,6 +102,14 @@ func _initialize_core_systems() -> void:
 	# Quest Manager initialization
 	if QuestManager:
 		QuestManager.initialize()
+	
+	# Magic Manager initialization
+	if MagicManager:
+		MagicManager.initialize()
+	
+	# Dialogue Manager initialization
+	if DialogueManager:
+		DialogueManager.initialize()
 	
 	print("[GameManager] Core systems initialized.")
 

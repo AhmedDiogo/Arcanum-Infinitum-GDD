@@ -91,3 +91,7 @@ ui_next={
 renderer/rendering_method="forward_plus"
 renderer/rendering_method.mobile="gl_compatibility"
 textures/vram_compression/basis_universal/etc2_astc=false
+
+[locale]
+
+translations=PackedStringArray("res://resources/translations/en.translation", "res://resources/translations/pt.translation", "res://resources/translations/zh_CN.translation", "res://resources/translations/es.translation", "res://resources/translations/fr.translation", "res://resources/translations/de.translation", "res://resources/translations/ja.translation")

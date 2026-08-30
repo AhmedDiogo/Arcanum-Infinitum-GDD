@@ -1,31 +1,29 @@
 ```
 # Godot-specific ignores
 *.import
-export_presets.cfg
-.user
-.autoload_singleton.gd
-.godot/
+*.uid
+.export_presets
+.scons_cache/
+.cache/
+*.scn
+*.tres
+*.res
 
 # Dependencies
-res://addons/
-# Note: Godot projects typically don't have standard dependency dirs like node_modules or venv
+modules/
+addons/
 
-# Logs and temp files
-*.log
-*.tmp
+# Build artifacts
+bin/
+export_presets.cfg.bak
 
-# Editor/IDE
+# Editor
 .vscode/
 .idea/
-*.swp
-*.swo
+*.tmp
+*.log
 
-# System files
+# System
 .DS_Store
 Thumbs.db
-
-# Environment
-.env
-.env.local
-*.env.*
 ```
