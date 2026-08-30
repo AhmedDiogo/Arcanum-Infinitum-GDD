@@ -26,6 +26,7 @@ EconomyManager="*res://scripts/systems/economy/economy_manager.gd"
 QuestManager="*res://scripts/systems/quest/quest_manager.gd"
 SaveManager="*res://scripts/core/save_manager.gd"
 AudioManager="*res://scripts/core/audio_manager.gd"
+LocalizationManager="*res://scripts/core/localization_manager.gd"
 
 [display]
 
