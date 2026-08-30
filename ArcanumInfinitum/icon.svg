@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="128" height="128" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background Circle -->
+  <circle cx="64" cy="64" r="60" fill="#1a1a2e" stroke="#4a4a6a" stroke-width="2"/>
+  
+  <!-- Outer Ring (representing the multiverse) -->
+  <circle cx="64" cy="64" r="50" fill="none" stroke="#6a4a8a" stroke-width="3" opacity="0.7"/>
+  
+  <!-- Middle Ring -->
+  <circle cx="64" cy="64" r="40" fill="none" stroke="#8a6aaa" stroke-width="2" opacity="0.8"/>
+  
+  <!-- Inner Ring -->
+  <circle cx="64" cy="64" r="30" fill="none" stroke="#aa8aaa" stroke-width="2"/>
+  
+  <!-- Central Orb (representing the Material Plane) -->
+  <circle cx="64" cy="64" r="15" fill="#2a4a6a" stroke="#4a8aaa" stroke-width="2"/>
+  <circle cx="64" cy="64" r="10" fill="#3a5a7a" opacity="0.8"/>
+  
+  <!-- Planar Lines (connecting the planes) -->
+  <line x1="64" y1="14" x2="64" y2="34" stroke="#6a6aaa" stroke-width="2" opacity="0.6"/>
+  <line x1="64" y1="94" x2="64" y2="114" stroke="#6a6aaa" stroke-width="2" opacity="0.6"/>
+  <line x1="14" y1="64" x2="34" y2="64" stroke="#6a6aaa" stroke-width="2" opacity="0.6"/>
+  <line x1="94" y1="64" x2="114" y2="64" stroke="#6a6aaa" stroke-width="2" opacity="0.6"/>
+  
+  <!-- Diagonal Lines -->
+  <line x1="29" y1="29" x2="43" y2="43" stroke="#5a5a9a" stroke-width="2" opacity="0.5"/>
+  <line x1="85" y1="85" x2="99" y2="99" stroke="#5a5a9a" stroke-width="2" opacity="0.5"/>
+  <line x1="29" y1="99" x2="43" y2="85" stroke="#5a5a9a" stroke-width="2" opacity="0.5"/>
+  <line x1="85" y1="43" x2="99" y2="29" stroke="#5a5a9a" stroke-width="2" opacity="0.5"/>
+  
+  <!-- Mystical Glow Points -->
+  <circle cx="64" cy="14" r="3" fill="#aaaaff" opacity="0.9"/>
+  <circle cx="64" cy="114" r="3" fill="#aaaaff" opacity="0.9"/>
+  <circle cx="14" cy="64" r="3" fill="#aaaaff" opacity="0.9"/>
+  <circle cx="114" cy="64" r="3" fill="#aaaaff" opacity="0.9"/>
+  
+  <!-- Arcane Symbols (simplified runes) -->
+  <path d="M 54 54 L 59 59 L 54 64" stroke="#caaaff" stroke-width="2" fill="none" opacity="0.8"/>
+  <path d="M 74 54 L 69 59 L 74 64" stroke="#caaaff" stroke-width="2" fill="none" opacity="0.8"/>
+  
+  <!-- Title Text -->
+  <text x="64" y="122" font-family="Arial, sans-serif" font-size="8" fill="#8a8aaa" text-anchor="middle" opacity="0.7">AI</text>
+</svg>
